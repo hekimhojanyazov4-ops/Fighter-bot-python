@@ -5,7 +5,7 @@ Windows 11 Python project for offline Tekken 3 experimentation.
 ## Important current capabilities
 
 - Runs without OpenCV preview windows.
-- Searches for a game window whose title contains `Tekken 3`.
+- Searches for a game window whose title contains `Tekken` (including `Tekken AI`).
 - Captures only that window rectangle.
 - Measures basic visual activity.
 - Stores observations in SQLite.

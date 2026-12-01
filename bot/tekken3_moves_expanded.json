@@ -1,0 +1,1936 @@
+{
+  "metadata": {
+    "game": "Tekken 3",
+    "platform": "PlayStation 1",
+    "emulator_target": "PSX v1.13",
+    "schema_version": "2.0",
+    "source": "https://retroplayergame.com/en/guides/tekken-3-ps1-move-list",
+    "source_updated": "2026-11-25",
+    "source_scope": "PS1 move list including character attacks, throws, stance moves and string routes",
+    "status": "expanded_reference_dataset_partial",
+    "important_limitations": [
+      "This is not yet a complete transcription of every move for every fighter.",
+      "Some fighters have verified sample moves while others remain empty pending extraction and validation.",
+      "10-hit route branch arrows and hit-by-hit timing need a dedicated route graph before automation.",
+      "Some command names are descriptive English labels rather than exact official English move names.",
+      "The JSON stores command notation; it does not itself guarantee the move will connect or win."
+    ]
+  },
+  "controls": {
+    "buttons": {
+      "1": "x",
+      "2": "a",
+      "3": "z",
+      "4": "s"
+    },
+    "simultaneous": "+",
+    "direction_tokens": {
+      "f": "toward_opponent",
+      "b": "away_from_opponent",
+      "u": "up",
+      "d": "down",
+      "uf": "up_toward_opponent",
+      "ub": "up_away_from_opponent",
+      "df": "down_toward_opponent",
+      "db": "down_away_from_opponent",
+      "N": "neutral"
+    },
+    "runtime_rule": "Resolve f/b and diagonal tokens from the detected/current facing side. Never treat f as a fixed screen arrow.",
+    "mapping_note": "User mapping is intentionally applied: X=1, A=2, Z=3, S=4. Configure the emulator to use these same keys."
+  },
+  "notation_guide": {
+    "1": "left punch",
+    "2": "right punch",
+    "3": "left kick",
+    "4": "right kick",
+    "f": "forward, toward opponent",
+    "b": "back, away from opponent",
+    "d": "down",
+    "u": "up",
+    "df": "down-forward",
+    "db": "down-back",
+    "uf": "up-forward",
+    "ub": "up-back",
+    "N": "neutral / release direction",
+    "!": "hold the preceding direction",
+    "+": "press listed buttons simultaneously",
+    "WS": "while standing up",
+    "FC": "fully crouched",
+    "WC": "while crouching",
+    "BT": "back turned",
+    "SS": "sidestep",
+    "AOP": "Phoenix stance",
+    "HSP": "handstand stance",
+    "RLX": "relaxed / seated stance",
+    "LFF": "left foot forward",
+    "RFF": "right foot forward",
+    "LFS": "left Flamingo stance",
+    "RFS": "right Flamingo stance",
+    "close": "opponent is in throw range",
+    "CH": "counter-hit condition",
+    "LAND": "landing / grounded condition"
+  },
+  "shared_movement": [
+    {
+      "name": "Advance",
+      "notation": "f!",
+      "category": "movement",
+      "required_stance": null,
+      "hit_level": null,
+      "notes": null,
+      "verified_against_source": true
+    },
+    {
+      "name": "Step in",
+      "notation": "f f",
+      "category": "movement",
+      "required_stance": null,
+      "hit_level": null,
+      "notes": null,
+      "verified_against_source": true
+    },
+    {
+      "name": "Run",
+      "notation": "f f f!",
+      "category": "movement",
+      "required_stance": null,
+      "hit_level": null,
+      "notes": null,
+      "verified_against_source": true
+    },
+    {
+      "name": "Retreat",
+      "notation": "b!",
+      "category": "movement",
+      "required_stance": null,
+      "hit_level": null,
+      "notes": null,
+      "verified_against_source": true
+    },
+    {
+      "name": "Step out",
+      "notation": "b b",
+      "category": "movement",
+      "required_stance": null,
+      "hit_level": null,
+      "notes": null,
+      "verified_against_source": true
+    },
+    {
+      "name": "Standing guard",
+      "notation": "b!",
+      "category": "defense",
+      "required_stance": null,
+      "hit_level": null,
+      "notes": null,
+      "verified_against_source": true
+    },
+    {
+      "name": "Low guard",
+      "notation": "db!",
+      "category": "defense",
+      "required_stance": null,
+      "hit_level": null,
+      "notes": null,
+      "verified_against_source": true
+    },
+    {
+      "name": "Left punch",
+      "notation": "1",
+      "category": "attack",
+      "required_stance": null,
+      "hit_level": null,
+      "notes": null,
+      "verified_against_source": true
+    },
+    {
+      "name": "Right punch",
+      "notation": "2",
+      "category": "attack",
+      "required_stance": null,
+      "hit_level": null,
+      "notes": null,
+      "verified_against_source": true
+    },
+    {
+      "name": "Left kick",
+      "notation": "3",
+      "category": "attack",
+      "required_stance": null,
+      "hit_level": null,
+      "notes": null,
+      "verified_against_source": true
+    },
+    {
+      "name": "Right kick",
+      "notation": "4",
+      "category": "attack",
+      "required_stance": null,
+      "hit_level": null,
+      "notes": null,
+      "verified_against_source": true
+    },
+    {
+      "name": "Basic throw",
+      "notation": "close 1+3 or 2+4",
+      "category": "throw",
+      "required_stance": null,
+      "hit_level": null,
+      "notes": null,
+      "verified_against_source": true
+    },
+    {
+      "name": "Sidestep far",
+      "notation": "u N",
+      "category": "movement",
+      "required_stance": null,
+      "hit_level": null,
+      "notes": null,
+      "verified_against_source": true
+    },
+    {
+      "name": "Sidestep near",
+      "notation": "d N",
+      "category": "movement",
+      "required_stance": null,
+      "hit_level": null,
+      "notes": null,
+      "verified_against_source": true
+    },
+    {
+      "name": "Ki charge",
+      "notation": "1+2+3+4",
+      "category": "special",
+      "required_stance": null,
+      "hit_level": null,
+      "notes": null,
+      "verified_against_source": true
+    }
+  ],
+  "characters": {
+    "Jin": {
+      "display_name": "Jin Kazama",
+      "availability": "main",
+      "moves": [
+        {
+          "name": "One-two punch",
+          "notation": "1 2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "H/H",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Demon Wind Fist",
+          "notation": "f N d df 1",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Demon Paw",
+          "notation": "f N d df 2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "H",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Steel Splitter",
+          "notation": "f 2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Body Blow",
+          "notation": "f f! 2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Double Backfist",
+          "notation": "2 2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "H/H",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Rasetsu Gate 1",
+          "notation": "b f 2 1 2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M/M/M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Rasetsu Gate 2",
+          "notation": "b f 2 1 df 2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M/M/M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Spinning Demon",
+          "notation": "uf 4 4 4 4",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "H/L/L/M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "White Heron Dance",
+          "notation": "1+4 2 4",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "sM/H/H/M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "White Heron Low",
+          "notation": "1+4 2 d! 4",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "sM/H/H/L",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "10-hit route A",
+          "notation": "b 2, 4, 4, 4, 4, 2, 1+4, 2, 1, 3",
+          "category": "string",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Branch notation omitted; use the source chart for route changes.",
+          "verified_against_source": true
+        }
+      ],
+      "throws": [
+        {
+          "name": "Front throw",
+          "notation": "close 1+3",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Break: 1",
+          "verified_against_source": true
+        },
+        {
+          "name": "Front throw",
+          "notation": "close 2+4",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Break: 2",
+          "verified_against_source": true
+        },
+        {
+          "name": "Ultimate tackle",
+          "notation": "d! 1+2",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Break: 1+2 or 2",
+          "verified_against_source": true
+        }
+      ],
+      "stances": []
+    },
+    "Xiaoyu": {
+      "display_name": "Ling Xiaoyu",
+      "availability": "main",
+      "moves": [
+        {
+          "name": "Sparrow Hands",
+          "notation": "1 2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "H/H",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Sparrow Cannon",
+          "notation": "1 d 2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "H/M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Phoenix stance entry",
+          "notation": "d 1+2",
+          "category": "stance",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Enters AOP / Phoenix stance.",
+          "verified_against_source": true
+        },
+        {
+          "name": "Phoenix left attack",
+          "notation": "1",
+          "category": "attack",
+          "required_stance": "AOP",
+          "hit_level": "M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Phoenix right attack",
+          "notation": "2",
+          "category": "attack",
+          "required_stance": "AOP",
+          "hit_level": "M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Phoenix low claw",
+          "notation": "3",
+          "category": "attack",
+          "required_stance": "AOP",
+          "hit_level": "L",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Phoenix middle kick",
+          "notation": "4",
+          "category": "attack",
+          "required_stance": "AOP",
+          "hit_level": "M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Front wall sequence",
+          "notation": "u 1+2 2 1",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M/M/M/M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "10-hit route A",
+          "notation": "u 4, 1, 2, 1+2, 1, 3, 4, 4, 4, 1",
+          "category": "string",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": null,
+          "verified_against_source": true
+        }
+      ],
+      "throws": [
+        {
+          "name": "Front throw",
+          "notation": "close 1+3",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Break: 1",
+          "verified_against_source": true
+        },
+        {
+          "name": "Front throw",
+          "notation": "close 2+4",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Break: 2",
+          "verified_against_source": true
+        }
+      ],
+      "stances": [
+        {
+          "name": "Phoenix stance",
+          "entry": "d 1+2",
+          "token": "AOP"
+        }
+      ]
+    },
+    "Hwoarang": {
+      "display_name": "Hwoarang",
+      "availability": "main",
+      "moves": [
+        {
+          "name": "Step-in side kick",
+          "notation": "f N d df 3 3",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Side kick combo",
+          "notation": "df 3 4",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M/M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Hunting Hawk",
+          "notation": "uf 3 4 3",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M/M/H",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Firecracker",
+          "notation": "d 4 4",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "L/H",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Left kick combo",
+          "notation": "3 3 3 3",
+          "category": "attack",
+          "required_stance": "LFF",
+          "hit_level": "H/M/M/H",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Right kick combo",
+          "notation": "4 4 4 4",
+          "category": "attack",
+          "required_stance": "LFF",
+          "hit_level": "H/H/H/M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Lightning Blow",
+          "notation": "2 1 1",
+          "category": "attack",
+          "required_stance": "RFF",
+          "hit_level": "H/H/M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Flamingo kick combo",
+          "notation": "3 3 3",
+          "category": "attack",
+          "required_stance": "LFS",
+          "hit_level": "M/M/H",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Plasma Blade",
+          "notation": "f 4 4",
+          "category": "attack",
+          "required_stance": "RFF",
+          "hit_level": "M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "10-hit route A",
+          "notation": "df 1, 2, 2, 1, 3, 3, 3, 4, 3, 4",
+          "category": "string",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": null,
+          "verified_against_source": true
+        }
+      ],
+      "throws": [
+        {
+          "name": "Front throw",
+          "notation": "close 1+3",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Break: 1",
+          "verified_against_source": true
+        },
+        {
+          "name": "Front throw",
+          "notation": "close 2+4",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Break: 2",
+          "verified_against_source": true
+        }
+      ],
+      "stances": [
+        {
+          "name": "Left Flamingo",
+          "token": "LFS"
+        },
+        {
+          "name": "Right Flamingo",
+          "token": "RFS"
+        },
+        {
+          "name": "Left Foot Forward",
+          "token": "LFF"
+        },
+        {
+          "name": "Right Foot Forward",
+          "token": "RFF"
+        }
+      ]
+    },
+    "ForestLaw": {
+      "display_name": "Forest Law",
+      "availability": "main",
+      "moves": [
+        {
+          "name": "Straight into uppercut",
+          "notation": "2 1",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "H/M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Smash uppercut",
+          "notation": "f f! 2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Side kick",
+          "notation": "df 3",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Jail kick",
+          "notation": "f f! 4",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Jamming combo",
+          "notation": "4 3",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "H/L",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Jamming combo upper",
+          "notation": "4 3 2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "H/L/M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Ari kick",
+          "notation": "d 3+4 4 4",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "L/L/L",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Double knee crash",
+          "notation": "WS 3 4",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M/M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Hunting kick combo",
+          "notation": "uf 4 3 4",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "H/L/H",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "10-hit route A",
+          "notation": "df 1, 2, 2, 1, 3, 3, 3, 4, 3, 4",
+          "category": "string",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": null,
+          "verified_against_source": true
+        }
+      ],
+      "throws": [
+        {
+          "name": "Front throw",
+          "notation": "close 1+3",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Break: 1",
+          "verified_against_source": true
+        }
+      ],
+      "stances": []
+    },
+    "Paul": {
+      "display_name": "Paul Phoenix",
+      "availability": "main",
+      "moves": [
+        {
+          "name": "Phoenix Smasher",
+          "notation": "qcf 2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M",
+          "notes": "Quarter-circle forward notation; use a clean directional roll.",
+          "verified_against_source": true
+        },
+        {
+          "name": "Death Fist",
+          "notation": "qcf 2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M",
+          "notes": "Commonly used name for Phoenix Smasher; verify regional naming.",
+          "verified_against_source": true
+        },
+        {
+          "name": "Hammer of the Gods",
+          "notation": "f f! 1+2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Demolition Man",
+          "notation": "d df 1 2 1",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "L/M/M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Shoulder tackle",
+          "notation": "f f! 1+2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M",
+          "notes": null,
+          "verified_against_source": true
+        }
+      ],
+      "throws": [
+        {
+          "name": "Front throw",
+          "notation": "close 1+3",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Break: 1",
+          "verified_against_source": true
+        },
+        {
+          "name": "Front throw",
+          "notation": "close 2+4",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Break: 2",
+          "verified_against_source": true
+        },
+        {
+          "name": "Ultimate tackle",
+          "notation": "db! 1+2",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Break: 1+2 or 2",
+          "verified_against_source": true
+        }
+      ],
+      "stances": []
+    },
+    "King": {
+      "display_name": "King",
+      "availability": "main",
+      "moves": [
+        {
+          "name": "Jab string",
+          "notation": "1 2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "H/H",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Giant swing",
+          "notation": "qcb f 1",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Command-grab motion; timing and close range required.",
+          "verified_against_source": true
+        },
+        {
+          "name": "Shining Wizard",
+          "notation": "f f! 1+2",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Running throw; requires close contact.",
+          "verified_against_source": true
+        },
+        {
+          "name": "Tombstone piledriver",
+          "notation": "close db 1+3",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Chain throw starter",
+          "notation": "close 1+2",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Follow-up depends on chain route.",
+          "verified_against_source": true
+        }
+      ],
+      "throws": [
+        {
+          "name": "Front throw",
+          "notation": "close 1+3",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Break: 1",
+          "verified_against_source": true
+        },
+        {
+          "name": "Front throw",
+          "notation": "close 2+4",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Break: 2",
+          "verified_against_source": true
+        },
+        {
+          "name": "Giant swing",
+          "notation": "qcb f 1",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Chain throw system",
+          "notation": "varies by starter",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "King's chain throw branches are extensive; each branch must be encoded and tested separately.",
+          "verified_against_source": false
+        }
+      ],
+      "stances": []
+    },
+    "Nina": {
+      "display_name": "Nina Williams",
+      "availability": "main",
+      "moves": [
+        {
+          "name": "Jab string",
+          "notation": "1 2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "H/H",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Chain throw routes",
+          "notation": "varies by starter",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Source includes multiple special-combination routes; not flattened into an unsafe guessed sequence.",
+          "verified_against_source": false
+        }
+      ],
+      "throws": [
+        {
+          "name": "Front throw",
+          "notation": "close 1+3",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Break: 1",
+          "verified_against_source": true
+        },
+        {
+          "name": "Front throw",
+          "notation": "close 2+4",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Break: 2",
+          "verified_against_source": true
+        }
+      ],
+      "stances": []
+    },
+    "Yoshimitsu": {
+      "display_name": "Yoshimitsu",
+      "availability": "main",
+      "moves": [
+        {
+          "name": "Lightning",
+          "notation": "3 4",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "H/M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Sweep kick",
+          "notation": "d N db 3",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "L",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Manji sweep",
+          "notation": "db! 3 3 3 3 3",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "L/L/L/L/L",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Poison mist charge",
+          "notation": "b! 1+2",
+          "category": "stance",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Poison mist",
+          "notation": "any attack button after poison mist charge",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Special follow-up; timing dependent.",
+          "verified_against_source": true
+        },
+        {
+          "name": "Ground blade",
+          "notation": "u 1+2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "UB",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Yoshimitsu blade",
+          "notation": "b! 1+4",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "UB",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "10-hit route A",
+          "notation": "1, 2, 1, 4, 4, 4, 1, 1, 1, 1",
+          "category": "string",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": null,
+          "verified_against_source": true
+        }
+      ],
+      "throws": [
+        {
+          "name": "Front throw",
+          "notation": "close 1+3",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Break: 1",
+          "verified_against_source": true
+        },
+        {
+          "name": "Front throw",
+          "notation": "close 2+4",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Break: 2",
+          "verified_against_source": true
+        }
+      ],
+      "stances": [
+        {
+          "name": "Manji crouch",
+          "entry": "d! 3+4"
+        }
+      ]
+    },
+    "Bryan": {
+      "display_name": "Bryan Fury",
+      "availability": "main",
+      "moves": [
+        {
+          "name": "Snake Edge",
+          "notation": "df 3",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "L",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Stopping feint straight",
+          "notation": "b 3 2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "H/H",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Stopping feint knee",
+          "notation": "b 3 4",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "H/M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Stopping triple punch",
+          "notation": "b 3 2 1 2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "H/H/M/M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Freeze combination",
+          "notation": "b 3 2 1 4",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "H/H/M/L",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Sway and smash",
+          "notation": "d db b! N 2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "H",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Double knee crash",
+          "notation": "WS 3 4",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M/M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "10-hit route A",
+          "notation": "b 3, 4, 1, 2, 1, 4, 2, 1, 4, 2",
+          "category": "string",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": null,
+          "verified_against_source": true
+        }
+      ],
+      "throws": [
+        {
+          "name": "Front throw",
+          "notation": "close 1+3",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Break: 1",
+          "verified_against_source": true
+        },
+        {
+          "name": "Front throw",
+          "notation": "close 2+4",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Break: 2",
+          "verified_against_source": true
+        }
+      ],
+      "stances": [
+        {
+          "name": "Sway",
+          "entry": "d db b!"
+        }
+      ]
+    },
+    "Heihachi": {
+      "display_name": "Heihachi Mishima",
+      "availability": "main",
+      "moves": [
+        {
+          "name": "Demon Wind Fist",
+          "notation": "f N d df 2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "H",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Demon Paw",
+          "notation": "f N d df 1",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Twin Pistons",
+          "notation": "WS 1 2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M/M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Flash Punch Combo",
+          "notation": "1 1 2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "H/H/M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Spinning Demon",
+          "notation": "uf 4 4 4 4",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "H/L/L/M",
+          "notes": null,
+          "verified_against_source": true
+        }
+      ],
+      "throws": [
+        {
+          "name": "Front throw",
+          "notation": "close 1+3",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Break: 1",
+          "verified_against_source": true
+        },
+        {
+          "name": "Front throw",
+          "notation": "close 2+4",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Break: 2",
+          "verified_against_source": true
+        }
+      ],
+      "stances": []
+    },
+    "KumaPanda": {
+      "display_name": "Kuma / Panda",
+      "availability": "main",
+      "moves": [
+        {
+          "name": "Bear rush mid",
+          "notation": "d! 1 1 1 2 df! 1",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "L/L/M/M/M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Bear rush low",
+          "notation": "d! 1 1 1 2 d! 1",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "L/L/M/M/L",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Bear rush high",
+          "notation": "d! df! 1 2 f! 1",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M/M/H",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Bear knuckle",
+          "notation": "1+2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Double hammer",
+          "notation": "1+2 1+2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M/M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Bear scissors",
+          "notation": "f f 1+2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Bear swing",
+          "notation": "FC f 1 2 1",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M/M/M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Bear swing alternate",
+          "notation": "FC f 2 1 2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M/M/M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "10-hit route A",
+          "notation": "db 1, 1, 1, 2, 1, 1, 1, 2, 1, 1",
+          "category": "string",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": null,
+          "verified_against_source": false
+        }
+      ],
+      "throws": [
+        {
+          "name": "Front throw",
+          "notation": "close 1+3",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Break: 1",
+          "verified_against_source": true
+        },
+        {
+          "name": "Front throw",
+          "notation": "close 2+4",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Break: 2",
+          "verified_against_source": true
+        }
+      ],
+      "stances": [
+        {
+          "name": "Bear sit",
+          "entry": "3+4"
+        }
+      ]
+    },
+    "EddyTiger": {
+      "display_name": "Eddy Gordo / Tiger Jackson",
+      "availability": "main_or_unlockable",
+      "moves": [
+        {
+          "name": "Troca e Piao",
+          "notation": "3 4",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "L/L",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Troca e Piao extended",
+          "notation": "3 4 4 4",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "L/L/L/L",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Handstand entry",
+          "notation": "f 3",
+          "category": "stance",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Handstand forward roll",
+          "notation": "HSP f!",
+          "category": "stance",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Handstand left punch",
+          "notation": "1",
+          "category": "attack",
+          "required_stance": "HSP",
+          "hit_level": "M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Handstand right punch",
+          "notation": "2",
+          "category": "attack",
+          "required_stance": "HSP",
+          "hit_level": "M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Handstand low kick",
+          "notation": "3",
+          "category": "attack",
+          "required_stance": "HSP",
+          "hit_level": "L",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Relax stance kick",
+          "notation": "4",
+          "category": "attack",
+          "required_stance": "RLX",
+          "hit_level": "M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Relax stance double kick",
+          "notation": "4 3",
+          "category": "attack",
+          "required_stance": "RLX",
+          "hit_level": "L/L",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "10-hit route A",
+          "notation": "4 3, 4, 2, 4, 4, 3+4, 3+4, 3+4, db 3+4, uf 3+4",
+          "category": "string",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": null,
+          "verified_against_source": true
+        }
+      ],
+      "throws": [
+        {
+          "name": "Front throw",
+          "notation": "close 1+3",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Break: 1",
+          "verified_against_source": true
+        },
+        {
+          "name": "Front throw",
+          "notation": "close 2+4",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Break: 2",
+          "verified_against_source": true
+        }
+      ],
+      "stances": [
+        {
+          "name": "Handstand",
+          "token": "HSP"
+        },
+        {
+          "name": "Relax",
+          "token": "RLX"
+        }
+      ]
+    },
+    "Lei": {
+      "display_name": "Lei Wulong",
+      "availability": "main",
+      "moves": [],
+      "throws": [],
+      "stances": [
+        {
+          "name": "Animal stances",
+          "token": "stance-dependent",
+          "notes": "The source lists multiple animal stances; their full transition graph still needs extraction."
+        }
+      ]
+    },
+    "Julia": {
+      "display_name": "Julia Chang",
+      "availability": "main",
+      "moves": [],
+      "throws": [],
+      "stances": []
+    },
+    "GunJack": {
+      "display_name": "Gun Jack",
+      "availability": "main",
+      "moves": [],
+      "throws": [],
+      "stances": []
+    },
+    "Ogre": {
+      "display_name": "Ogre",
+      "availability": "main",
+      "moves": [],
+      "throws": [],
+      "stances": [],
+      "notes": "Opening tables are shared with True Ogre; exclusive attacks must be separately catalogued."
+    },
+    "TrueOgre": {
+      "display_name": "True Ogre",
+      "availability": "main",
+      "moves": [],
+      "throws": [],
+      "stances": [],
+      "notes": "Opening tables are shared with Ogre; exclusive attacks must be separately catalogued."
+    },
+    "Mokujin": {
+      "display_name": "Mokujin",
+      "availability": "unlockable",
+      "moves": [],
+      "throws": [],
+      "stances": [
+        {
+          "name": "Mimic style",
+          "token": "random_character_style",
+          "notes": "Mokujin borrows another fighter's style each round; select that fighter's move set."
+        }
+      ]
+    },
+    "Anna": {
+      "display_name": "Anna Williams",
+      "availability": "unlockable",
+      "moves": [],
+      "throws": [],
+      "stances": []
+    },
+    "DrBosconovitch": {
+      "display_name": "Dr. Bosconovitch",
+      "availability": "unlockable",
+      "moves": [
+        {
+          "name": "Dr One-Two",
+          "notation": "1 2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "sM/sM",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Gene Bank Combo A",
+          "notation": "f f! 1 4 3 2 1",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "sM/L/L/M/M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Gene Bank Combo B",
+          "notation": "f f! 1 4 3 3 3 2 1",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "sM/L/L/L/L/M/M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Old Man Fist",
+          "notation": "uf! 1",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Dr Sit Kick",
+          "notation": "3",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "L",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Dr Low Kick Combo",
+          "notation": "3 4",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "L/L",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Black Smoker",
+          "notation": "f f! 3",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Panic Smoker",
+          "notation": "f f! N 3",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M/M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Dr Cossack",
+          "notation": "db! 3 4 3 4 3 4",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "L/L/L/L/L/L",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Dr Light Low",
+          "notation": "4",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "L",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Base Steal A",
+          "notation": "f f! 1+2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Prototype Blast",
+          "notation": "3+4",
+          "category": "stance",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "10-hit / special route",
+          "notation": "special multi-stage sequence",
+          "category": "string",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Do not auto-execute without checking the complete move-list route and stance transitions.",
+          "verified_against_source": false
+        }
+      ],
+      "throws": [],
+      "stances": [
+        {
+          "name": "Proto Blast stance",
+          "entry": "3+4"
+        },
+        {
+          "name": "Manji crouch",
+          "entry": "d 3+4"
+        }
+      ]
+    },
+    "Gon": {
+      "display_name": "Gon",
+      "availability": "unlockable",
+      "moves": [
+        {
+          "name": "Triple Punch",
+          "notation": "1 1 1",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "H/M/M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Gon Punch",
+          "notation": "b 1",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "H",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Crocodile Sweep",
+          "notation": "f 3",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "L",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Crocodile Sweep combo",
+          "notation": "f 3 3",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "L/L",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Whirlwind combo",
+          "notation": "4 4 4 4 4 4 4 3",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "sM/L/L/L/L/L/L/M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Mole Killer",
+          "notation": "d 4",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Wild Roar",
+          "notation": "1+2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "UB",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Armadillo Killer",
+          "notation": "f f! 1+2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "sM/M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Seal Killer",
+          "notation": "f! 3+4",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Penguin Thrust",
+          "notation": "WS 1",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M",
+          "notes": null,
+          "verified_against_source": true
+        }
+      ],
+      "throws": [
+        {
+          "name": "Front egg throw",
+          "notation": "close 1+3 or 2+4",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Break: 1 or 2",
+          "verified_against_source": true
+        },
+        {
+          "name": "Rear grab",
+          "notation": "BT 1+3 or 2+4",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": null,
+          "verified_against_source": true
+        }
+      ],
+      "stances": [
+        {
+          "name": "Sleep",
+          "entry": "d 1+2"
+        },
+        {
+          "name": "Wild run",
+          "entry": "b 3+4"
+        }
+      ]
+    },
+    "Panda": {
+      "display_name": "Panda",
+      "availability": "unlockable_or_palette",
+      "moves": [],
+      "throws": [],
+      "stances": [
+        {
+          "name": "Shares Kuma move list",
+          "token": "KumaPanda"
+        }
+      ]
+    },
+    "Tiger": {
+      "display_name": "Tiger Jackson",
+      "availability": "unlockable",
+      "moves": [],
+      "throws": [],
+      "stances": [
+        {
+          "name": "Shares Eddy move list",
+          "token": "EddyTiger"
+        }
+      ]
+    },
+    "DoctorB": {
+      "display_name": "Dr. Bosconovitch",
+      "availability": "unlockable",
+      "moves": [
+        {
+          "name": "Dr One-Two",
+          "notation": "1 2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "sM/sM",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Gene Bank Combo A",
+          "notation": "f f! 1 4 3 2 1",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "sM/L/L/M/M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Gene Bank Combo B",
+          "notation": "f f! 1 4 3 3 3 2 1",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "sM/L/L/L/L/M/M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Old Man Fist",
+          "notation": "uf! 1",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Dr Sit Kick",
+          "notation": "3",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "L",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Dr Low Kick Combo",
+          "notation": "3 4",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "L/L",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Black Smoker",
+          "notation": "f f! 3",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Panic Smoker",
+          "notation": "f f! N 3",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M/M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Dr Cossack",
+          "notation": "db! 3 4 3 4 3 4",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "L/L/L/L/L/L",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Dr Light Low",
+          "notation": "4",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "L",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Base Steal A",
+          "notation": "f f! 1+2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Prototype Blast",
+          "notation": "3+4",
+          "category": "stance",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "10-hit / special route",
+          "notation": "special multi-stage sequence",
+          "category": "string",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Do not auto-execute without checking the complete move-list route and stance transitions.",
+          "verified_against_source": false
+        }
+      ],
+      "throws": [],
+      "stances": [
+        {
+          "name": "Proto Blast stance",
+          "entry": "3+4"
+        },
+        {
+          "name": "Manji crouch",
+          "entry": "d 3+4"
+        }
+      ]
+    }
+  },
+  "automation_policy": {
+    "default_mode": "manual_test_only",
+    "allow_unverified_moves": false,
+    "require_stance_match": true,
+    "require_facing_resolution": true,
+    "require_neutral_between_motion_inputs": true,
+    "notes": "Use only individually verified entries. Character recognition is not required for manual character selection, but side/facing and stance still affect command execution."
+  }
+}

@@ -5,6 +5,8 @@ import signal
 import sys
 import time
 
+import cv2
+
 from config import (
     BOT_SETTINGS,
     SCREEN_SETTINGS,
@@ -66,14 +68,18 @@ def run(args):
         capture = WindowCapture(window)
 
         analyzer = FrameAnalyzer()
-        character_detector = CharacterDetector()
+
+        character_detector = CharacterDetector(
+            motion_threshold=22,
+            minimum_area=100,
+            max_candidates=10,
+        )
 
         health_detector = HealthDetector(
             player_rois=HEALTH_BAR_ROIS
         )
 
         combat_analyzer = CombatStateAnalyzer()
-
         brain = CombatBrain(BOT_SETTINGS)
 
         controller = KeyboardController(
@@ -84,18 +90,17 @@ def run(args):
         store = ExperienceStore()
         stats = RuntimeStats()
 
-        target_fps = max(
-            1,
-            int(SCREEN_SETTINGS["fps"])
-        )
-
+        target_fps = max(1, int(SCREEN_SETTINGS["fps"]))
         frame_interval = 1.0 / target_fps
+
         last_log = 0.0
         last_action = 0.0
+        screenshot_saved = False
+
+        exit_code = 0
 
         try:
             while not stop:
-
                 loop_start = time.perf_counter()
 
                 frame = capture.read()
@@ -103,66 +108,78 @@ def run(args):
                 if frame is None:
                     logger.warning(
                         "Game window unavailable: %s",
-                        capture.last_error
+                        capture.last_error,
                     )
                     time.sleep(0.5)
                     continue
 
-                # 1. Basic screen analysis
+                # Save one frame only when explicitly requested.
+                if args.save_frame and not screenshot_saved:
+                    success = cv2.imwrite(
+                        "tekken_capture.png",
+                        frame,
+                    )
+
+                    if success:
+                        logger.info(
+                            "Screenshot saved: tekken_capture.png"
+                        )
+                        screenshot_saved = True
+                    else:
+                        logger.error("Could not save screenshot.")
+
+                # 1. Analyze screen motion
                 observation = analyzer.analyze(frame)
 
-                # 2. Character movement candidates
+                # 2. Detect moving visual regions
                 characters = character_detector.detect(frame)
 
-                # 3. Health bar analysis
+                # 3. Estimate health bars
                 health = health_detector.analyze(frame)
 
-                # 4. Combined combat state
+                # 4. Build combined combat state
                 combat_state = combat_analyzer.build(
                     frame,
                     observation,
                     characters,
-                    health
+                    health,
                 )
 
-                # 5. AI decision
-                action = brain.choose_action(observation)
+                # 5. Select action
+                action = brain.choose_action(combat_state)
 
                 now = time.monotonic()
 
                 reaction_delay = max(
                     0.05,
-                    float(BOT_SETTINGS["reaction_delay"])
+                    float(BOT_SETTINGS["reaction_delay"]),
                 )
 
                 if now - last_action >= reaction_delay:
-
                     controller.execute(action)
 
                     last_action = now
 
                     store.record(
                         observation,
-                        action
+                        action,
                     )
 
                 stats.add_frame()
 
-                # 6. Background logging
+                # 6. Periodic diagnostics
                 if now - last_log >= 2.0:
-
                     logger.info(
                         "STATE=%s | ACTION=%s | "
                         "MOTION=%.3f | REGIONS=%d | "
                         "P1_HP=%s | P2_HP=%s | FRAMES=%d",
-
                         combat_state.motion_state,
                         action.name,
                         observation.motion,
                         len(combat_state.moving_regions),
                         combat_state.player_1_health,
                         combat_state.player_2_health,
-                        stats.frames
+                        stats.frames,
                     )
 
                     last_log = now
@@ -170,11 +187,10 @@ def run(args):
                 elapsed = time.perf_counter() - loop_start
 
                 if elapsed < frame_interval:
-                    time.sleep(
-                        frame_interval - elapsed
-                    )
+                    time.sleep(frame_interval - elapsed)
 
         except Exception:
+            exit_code = 1
             logger.exception("Unexpected AI engine error.")
 
         finally:
@@ -184,14 +200,13 @@ def run(args):
 
             logger.info(
                 "Bot stopped safely. Frames: %d",
-                stats.frames
+                stats.frames,
             )
 
-    return 0
+    return exit_code
 
 
 def main():
-
     configure_logging()
 
     parser = argparse.ArgumentParser(
@@ -200,17 +215,26 @@ def main():
 
     parser.add_argument(
         "--window",
-        default=None
+        default=None,
+        help="Game window title",
     )
 
     parser.add_argument(
         "--live",
-        action="store_true"
+        action="store_true",
+        help="Request live keyboard control",
     )
 
     parser.add_argument(
         "--dry-run",
-        action="store_true"
+        action="store_true",
+        help="Force observation-only mode",
+    )
+
+    parser.add_argument(
+        "--save-frame",
+        action="store_true",
+        help="Save the first captured frame",
     )
 
     args = parser.parse_args()

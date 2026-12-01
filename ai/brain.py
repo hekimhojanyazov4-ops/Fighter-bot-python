@@ -1,19 +1,21 @@
-from ai.actions import Action, NO_ACTION
+
+from ai.strategy import CombatStrategy
 
 
 class CombatBrain:
-    """
-    Safe starter policy.
-
-    Until the game-specific screen layout and input mapping are calibrated,
-    the brain observes only and does not invent attack/defence decisions.
-    Replace this policy after collecting representative screenshots.
-    """
-
     def __init__(self, settings):
         self.settings = settings
+
+        reaction_delay = settings.get(
+            "reaction_delay", 0.15
+        ) if isinstance(settings, dict) else 0.15
+
+        self.strategy = CombatStrategy(
+            reaction_delay=reaction_delay
+        )
+
         self.frames_seen = 0
 
-    def choose_action(self, observation):
+    def choose_action(self, combat_state):
         self.frames_seen += 1
-        return NO_ACTION
+        return self.strategy.decide(combat_state)

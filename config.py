@@ -11,6 +11,14 @@ BOT_SETTINGS = {
 SCREEN_SETTINGS = {
     "monitor": 1,
     "fps": 30,
+    "expected_width": 1920,
+    "expected_height": 1029,
+}
+
+VISION_SETTINGS = {
+    "motion_threshold": 22,
+    "minimum_character_area": 100,
+    "max_candidates": 10,
 }
 
 CONTROLS = {
@@ -26,7 +34,7 @@ CONTROLS = {
 
 # Window title matching is case-insensitive and may be adjusted
 # to match the title bar shown by your Tekken 3 PC version.
-WINDOW_TITLE_HINT = "Tekken 3"
+WINDOW_TITLE_HINT = "Tekken"
 
 # Keep this True until the game window and controls are verified.
 DRY_RUN = True
