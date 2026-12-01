@@ -14,12 +14,44 @@ SCREEN_SETTINGS = {
 }
 
 CONTROLS = {
-    "up": "w",
-    "down": "s",
-    "left": "a",
-    "right": "d",
-    "punch_left": "j",
-    "punch_right": "u",
-    "kick_left": "k",
-    "kick_right": "i",
+    "up": "up",
+    "down": "down",
+    "left": "left",
+    "right": "right",
+    "punch_left": "x",
+    "punch_right": "a",
+    "kick_left": "z",
+    "kick_right": "s",
+}
+
+# Window title matching is case-insensitive and may be adjusted
+# to match the title bar shown by your Tekken 3 PC version.
+WINDOW_TITLE_HINT = "Tekken 3"
+
+# Keep this True until the game window and controls are verified.
+DRY_RUN = True
+
+LOG_LEVEL = "INFO"
+
+
+
+
+# Health bar calibration
+# Values are normalized: x, y, width, height.
+# None means not calibrated yet.
+
+HEALTH_BAR_ROIS = {
+    "player_1": None,
+    "player_2": None,
+}
+
+VISION_SETTINGS = {
+    "motion_threshold": 22,
+    "minimum_character_area": 100,
+    "max_candidates": 10,
+}
+
+AI_SETTINGS = {
+    "enable_combat": False,
+    "safe_observation": True,
 }
