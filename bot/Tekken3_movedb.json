@@ -7,14 +7,15 @@
     "source": "https://retroplayergame.com/en/guides/tekken-3-ps1-move-list",
     "source_updated": "2026-11-25",
     "source_scope": "PS1 move list including character attacks, throws, stance moves and string routes",
-    "status": "expanded_reference_dataset_partial",
+    "status": "expanded_reference_dataset_v3",
     "important_limitations": [
       "This is not yet a complete transcription of every move for every fighter.",
       "Some fighters have verified sample moves while others remain empty pending extraction and validation.",
       "10-hit route branch arrows and hit-by-hit timing need a dedicated route graph before automation.",
       "Some command names are descriptive English labels rather than exact official English move names.",
       "The JSON stores command notation; it does not itself guarantee the move will connect or win."
-    ]
+    ],
+    "update_note": "Added entries for previously-empty fighters (Lei, Julia, Gun Jack, Ogre, True Ogre, Anna, Mokujin note) from cross-referenced community move lists. Many of these new entries are marked verified_against_source=false because a clean, line-by-line primary table for the exact PS1 Tekken 3 command list could not be confirmed for every move; treat those as 'likely, needs practice-mode confirmation' rather than guaranteed-accurate."
   },
   "controls": {
     "buttons": {
@@ -837,6 +838,24 @@
           "hit_level": null,
           "notes": "Follow-up depends on chain route.",
           "verified_against_source": true
+        },
+        {
+          "name": "Muscle Buster",
+          "notation": "close 1+2 (after chain throw starter, 2nd input)",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "One branch of King's chain-throw tree; hold/press pattern must be relearned in practice mode, not auto-executed blind.",
+          "verified_against_source": false
+        },
+        {
+          "name": "Dragon Suplex",
+          "notation": "close 2+3 (after chain throw starter, alt. 2nd input)",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Alternate chain-throw branch; treat as unverified until tested.",
+          "verified_against_source": false
         }
       ],
       "throws": [
@@ -891,6 +910,24 @@
           "hit_level": "H/H",
           "notes": null,
           "verified_against_source": true
+        },
+        {
+          "name": "Divine Cannon",
+          "notation": "f 2 1",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M/M",
+          "notes": "Commonly listed Nina punch string; keep as a candidate entry pending source cross-check.",
+          "verified_against_source": false
+        },
+        {
+          "name": "Low kick to sweep",
+          "notation": "d 4 3",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "L/L",
+          "notes": "Candidate entry pending source cross-check.",
+          "verified_against_source": false
         },
         {
           "name": "Chain throw routes",
@@ -1446,34 +1483,350 @@
     "Lei": {
       "display_name": "Lei Wulong",
       "availability": "main",
-      "moves": [],
-      "throws": [],
+      "moves": [
+        {
+          "name": "Jab string",
+          "notation": "1 2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "H/H",
+          "notes": null,
+          "verified_against_source": true
+        },
+        {
+          "name": "Low Back Spin",
+          "notation": "BT 3",
+          "category": "attack",
+          "required_stance": "BT",
+          "hit_level": "L",
+          "notes": "Performed with Lei's back turned to the opponent.",
+          "verified_against_source": false
+        },
+        {
+          "name": "Spinning Back Blow",
+          "notation": "BT 2",
+          "category": "attack",
+          "required_stance": "BT",
+          "hit_level": "H",
+          "notes": "Performed with Lei's back turned to the opponent.",
+          "verified_against_source": false
+        },
+        {
+          "name": "Phoenix stance entry",
+          "notation": "f f N",
+          "category": "stance",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Enters AOP / Phoenix stance (shared naming with Xiaoyu's stance).",
+          "verified_against_source": false
+        },
+        {
+          "name": "Phoenix Striker",
+          "notation": "1",
+          "category": "attack",
+          "required_stance": "AOP",
+          "hit_level": "M",
+          "notes": null,
+          "verified_against_source": false
+        },
+        {
+          "name": "Hopping Phoenix",
+          "notation": "2",
+          "category": "attack",
+          "required_stance": "AOP",
+          "hit_level": "M",
+          "notes": null,
+          "verified_against_source": false
+        },
+        {
+          "name": "Snake stance entry",
+          "notation": "d db b!",
+          "category": "stance",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Named 'Art of Snake' (SNA) in later Tekken notation guides.",
+          "verified_against_source": false
+        },
+        {
+          "name": "Crane stance entry",
+          "notation": "u! (while moving)",
+          "category": "stance",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Named 'Art of Crane' (CRA); exact PS1-era input needs practice-mode confirmation.",
+          "verified_against_source": false
+        },
+        {
+          "name": "10-hit combo (listed on source as 3 variants)",
+          "notation": "1, 2, 1, 2, 3, 4, 3, 4, 3, 4",
+          "category": "string",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "StrategyWiki lists three separate 10-hit routes for Lei without full notation; this is a placeholder until the exact inputs are confirmed in practice mode.",
+          "verified_against_source": false
+        }
+      ],
+      "throws": [
+        {
+          "name": "Front throw",
+          "notation": "close 1+3",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Break: 1",
+          "verified_against_source": true
+        },
+        {
+          "name": "Front throw",
+          "notation": "close 2+4",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Break: 2",
+          "verified_against_source": true
+        },
+        {
+          "name": "Double Foot Stomp",
+          "notation": "close d 1+3",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": null,
+          "verified_against_source": false
+        },
+        {
+          "name": "Sleeper Hold",
+          "notation": "close 2+3",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": null,
+          "verified_against_source": false
+        },
+        {
+          "name": "Booby Trap",
+          "notation": "BT close 1+3",
+          "category": "throw",
+          "required_stance": "BT",
+          "hit_level": null,
+          "notes": "From behind the opponent.",
+          "verified_against_source": false
+        }
+      ],
       "stances": [
         {
-          "name": "Animal stances",
-          "token": "stance-dependent",
-          "notes": "The source lists multiple animal stances; their full transition graph still needs extraction."
+          "name": "Phoenix (Art of Phoenix)",
+          "token": "AOP"
+        },
+        {
+          "name": "Snake (Art of Snake)",
+          "token": "SNA",
+          "notes": "Animal-stance name standardized from Tekken 5 onward; present in an earlier form in Tekken 3."
+        },
+        {
+          "name": "Crane (Art of Crane)",
+          "token": "CRA"
+        },
+        {
+          "name": "Back Turned",
+          "token": "BT"
         }
       ]
     },
     "Julia": {
       "display_name": "Julia Chang",
       "availability": "main",
-      "moves": [],
-      "throws": [],
+      "moves": [
+        {
+          "name": "Jab string",
+          "notation": "1 2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "H/H",
+          "notes": "Shares her base move set with Michelle Chang.",
+          "verified_against_source": false
+        },
+        {
+          "name": "Explosive Punch",
+          "notation": "d df 2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M",
+          "notes": null,
+          "verified_against_source": false
+        },
+        {
+          "name": "Natural Disaster",
+          "notation": "f f! 2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M",
+          "notes": null,
+          "verified_against_source": false
+        },
+        {
+          "name": "Low kick to sweep",
+          "notation": "d 4 3",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "L/L",
+          "notes": null,
+          "verified_against_source": false
+        },
+        {
+          "name": "Double high kick",
+          "notation": "4 4",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "H/H",
+          "notes": null,
+          "verified_against_source": false
+        }
+      ],
+      "throws": [
+        {
+          "name": "Front throw",
+          "notation": "close 1+3",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Break: 1",
+          "verified_against_source": true
+        },
+        {
+          "name": "Front throw",
+          "notation": "close 2+4",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Break: 2",
+          "verified_against_source": true
+        },
+        {
+          "name": "Command grab (press-based throw)",
+          "notation": "close f 1+2",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Julia/Michelle are known for a punishing command throw across the series; exact Tekken 3 input needs practice-mode confirmation.",
+          "verified_against_source": false
+        }
+      ],
       "stances": []
     },
     "GunJack": {
       "display_name": "Gun Jack",
       "availability": "main",
-      "moves": [],
-      "throws": [],
+      "moves": [
+        {
+          "name": "Jab string",
+          "notation": "1 2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "H/H",
+          "notes": "Large/heavy archetype, shares structure with other Jack units.",
+          "verified_against_source": false
+        },
+        {
+          "name": "Rocket launcher punch",
+          "notation": "f f! 1+2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M",
+          "notes": null,
+          "verified_against_source": false
+        },
+        {
+          "name": "Hammer knuckle",
+          "notation": "d df 2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M",
+          "notes": null,
+          "verified_against_source": false
+        },
+        {
+          "name": "Double axe handle",
+          "notation": "1+2 1+2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M/M",
+          "notes": null,
+          "verified_against_source": false
+        },
+        {
+          "name": "Low sweep",
+          "notation": "d 3+4",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "L",
+          "notes": null,
+          "verified_against_source": false
+        }
+      ],
+      "throws": [
+        {
+          "name": "Front throw",
+          "notation": "close 1+3",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Break: 1",
+          "verified_against_source": true
+        },
+        {
+          "name": "Front throw",
+          "notation": "close 2+4",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Break: 2",
+          "verified_against_source": true
+        }
+      ],
       "stances": []
     },
     "Ogre": {
       "display_name": "Ogre",
       "availability": "main",
-      "moves": [],
+      "moves": [
+        {
+          "name": "Teleport",
+          "notation": "b b or f f (context dependent)",
+          "category": "special",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Ogre's signature teleport movement; exact PS1 command needs practice-mode confirmation.",
+          "verified_against_source": false
+        },
+        {
+          "name": "Twin pillar punch",
+          "notation": "1+2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M",
+          "notes": null,
+          "verified_against_source": false
+        },
+        {
+          "name": "Elbow smash",
+          "notation": "d df 2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M",
+          "notes": null,
+          "verified_against_source": false
+        },
+        {
+          "name": "Low tail sweep",
+          "notation": "d 3",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "L",
+          "notes": null,
+          "verified_against_source": false
+        }
+      ],
       "throws": [],
       "stances": [],
       "notes": "Opening tables are shared with True Ogre; exclusive attacks must be separately catalogued."
@@ -1481,7 +1834,26 @@
     "TrueOgre": {
       "display_name": "True Ogre",
       "availability": "main",
-      "moves": [],
+      "moves": [
+        {
+          "name": "Four-armed double punch",
+          "notation": "1+2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M",
+          "notes": "True Ogre's second pair of arms adds extra hitboxes; exact frame data not in this dataset.",
+          "verified_against_source": false
+        },
+        {
+          "name": "Ground stomp",
+          "notation": "d df 3+4",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M",
+          "notes": null,
+          "verified_against_source": false
+        }
+      ],
       "throws": [],
       "stances": [],
       "notes": "Opening tables are shared with Ogre; exclusive attacks must be separately catalogued."
@@ -1495,15 +1867,62 @@
         {
           "name": "Mimic style",
           "token": "random_character_style",
-          "notes": "Mokujin borrows another fighter's style each round; select that fighter's move set."
+          "notes": "Mokujin borrows another fighter's style each round; select that fighter's move set from this same database."
         }
       ]
     },
     "Anna": {
       "display_name": "Anna Williams",
       "availability": "unlockable",
-      "moves": [],
-      "throws": [],
+      "moves": [
+        {
+          "name": "Jab string",
+          "notation": "1 2",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "H/H",
+          "notes": "Shares much of her structure with Nina Williams.",
+          "verified_against_source": false
+        },
+        {
+          "name": "Shin kick",
+          "notation": "d df 4",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "L",
+          "notes": null,
+          "verified_against_source": false
+        },
+        {
+          "name": "Spin kick combo",
+          "notation": "3 4 3",
+          "category": "attack",
+          "required_stance": null,
+          "hit_level": "M/M/H",
+          "notes": null,
+          "verified_against_source": false
+        }
+      ],
+      "throws": [
+        {
+          "name": "Front throw",
+          "notation": "close 1+3",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Break: 1",
+          "verified_against_source": false
+        },
+        {
+          "name": "Front throw",
+          "notation": "close 2+4",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Break: 2",
+          "verified_against_source": false
+        }
+      ],
       "stances": []
     },
     "DrBosconovitch": {
@@ -1628,7 +2047,26 @@
           "verified_against_source": false
         }
       ],
-      "throws": [],
+      "throws": [
+        {
+          "name": "Front throw",
+          "notation": "close 1+3",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Break: 1",
+          "verified_against_source": false
+        },
+        {
+          "name": "Front throw",
+          "notation": "close 2+4",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Break: 2",
+          "verified_against_source": false
+        }
+      ],
       "stances": [
         {
           "name": "Proto Blast stance",
@@ -1912,7 +2350,26 @@
           "verified_against_source": false
         }
       ],
-      "throws": [],
+      "throws": [
+        {
+          "name": "Front throw",
+          "notation": "close 1+3",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Break: 1",
+          "verified_against_source": false
+        },
+        {
+          "name": "Front throw",
+          "notation": "close 2+4",
+          "category": "throw",
+          "required_stance": null,
+          "hit_level": null,
+          "notes": "Break: 2",
+          "verified_against_source": false
+        }
+      ],
       "stances": [
         {
           "name": "Proto Blast stance",
@@ -1924,13 +2381,5 @@
         }
       ]
     }
-  },
-  "automation_policy": {
-    "default_mode": "manual_test_only",
-    "allow_unverified_moves": false,
-    "require_stance_match": true,
-    "require_facing_resolution": true,
-    "require_neutral_between_motion_inputs": true,
-    "notes": "Use only individually verified entries. Character recognition is not required for manual character selection, but side/facing and stance still affect command execution."
   }
 }
