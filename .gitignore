@@ -1,0 +1,49 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments (if "env/" is a venv; remove "env/" if it holds project assets)
+env/
+venv/
+ENV/
+.venv/
+
+# Logs, runtime data, and large datasets / model weights
+logs/
+*.log
+data/
+# Uncomment the lines below if you DO want to track small sample files in data/ or configs
+# !data/*.sample.*
+*.pt
+*.pth
+*.onnx
+*.h5
+*.safetensors
+*.bin
+*.mp4
+*.avi
+*.mov
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+secrets/
+*.key
+*.pem
+
+# IDE / Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Build / distribution / cache
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
